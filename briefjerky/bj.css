@@ -1,7 +1,8 @@
 /* Structure */
 body {
 	font-family: 'Cabin', sans-serif;
-	font-size: 12px;
+	font-size: 10px;
+	color: blue;
 }
 
 #wrapper {
