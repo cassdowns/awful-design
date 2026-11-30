@@ -1,0 +1,990 @@
+/* ══════════════════════════════════════════════════════════
+   Variables
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+    --mobileMenuHeight: 48px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Reset
+   ══════════════════════════════════════════════════════════ */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: #fff;
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Fonts
+   ══════════════════════════════════════════════════════════ */
+
+@font-face {
+    font-family: 'unica77-light';
+    src: url(/fonts/unica77-light.woff2);
+}
+
+@font-face {
+    font-family: 'basisGrotesque';
+    src: url(/fonts/basis-grotesque-regular.woff2);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Typography
+   ══════════════════════════════════════════════════════════ */
+
+body {
+    font-family: 'unica77-light', sans-serif;
+    font-size: 14px;
+    line-height: 1.75em;
+    color: #363636;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+h1, h2, h4 {
+    font-family: 'basisGrotesque', sans-serif;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 400;
+    margin: 32px 0;
+    line-height: initial;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1em;
+    margin: 8px 0;
+}
+
+h3 {
+    font-size: 16px;
+    line-height: 1em;
+    margin: 0 0 32px 0;
+    font-weight: 400;
+}
+
+h4 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75em;
+    margin: 4px 0;
+}
+
+i {
+    font-weight: 600;
+}
+
+#copyright {
+    font-size: 10px;
+    font-family: 'basisGrotesque', sans-serif;
+}
+
+.caption {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+    margin: 12px 0;
+    max-width: 320px;
+    line-height: 1.4;
+}
+
+
+/* ─── Links ──────────────────────────────────────────────── */
+
+a {
+    font-family: 'basisGrotesque', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: #363636;
+    margin-bottom: 10px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+a:hover,
+a:focus {
+    text-decoration: underline;
+    opacity: 0.5;
+}
+
+a.active {
+    text-decoration: none;
+    opacity: 0.5;
+}
+
+.inline {
+    border: none;
+    padding: 0;
+    text-transform: none;
+    text-decoration: underline;
+}
+
+.inline:hover {
+    text-decoration: underline;
+    border: none;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Navigation — desktop side panel
+   ══════════════════════════════════════════════════════════ */
+
+.menuPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 64px 0 0 40px;
+    width: 20%;
+    z-index: 10;
+    pointer-events: none; /* let clicks pass through the empty space around the nav */
+}
+
+#menu {
+    width: 200px;
+    pointer-events: auto; /* ...but keep the actual nav links clickable */
+}
+
+#menu a {
+    display: block;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Navigation — mobile top bar
+   ══════════════════════════════════════════════════════════ */
+
+#menuBar {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: #fff;
+    height: var(--mobileMenuHeight);
+    box-sizing: border-box;
+}
+
+#menuToggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: inherit;
+    position: relative;
+    width: 22px;
+    height: 22px;
+}
+
+#iconHamburger,
+#iconClose {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#iconClose {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#iconHamburger {
+    opacity: 1;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Navigation — mobile dropdown
+   ══════════════════════════════════════════════════════════ */
+
+#menuTitle {
+    font-size: 16px;
+    font-weight: 400;
+    padding: 0 0 24px 0;
+    font-family: 'basisGrotesque', sans-serif;
+}
+
+#menuMobile {
+    position: fixed;
+    top: var(--mobileMenuHeight);
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    z-index: 99;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: max-height 0.3s ease-in-out, opacity 0.25s ease-in-out, padding 0.3s ease-in-out;
+}
+
+#menuMobile.mobile-open {
+    max-height: 300px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 24px 20px;
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+}
+
+#overlay.active {
+    display: block;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Footer
+   ══════════════════════════════════════════════════════════ */
+
+.footerLeft {
+    position: fixed;
+    bottom: 30px;
+    left: 40px;
+    width: 20%;
+    z-index: 2;
+}
+
+#footer {
+    width: 100%;
+}
+
+#socials {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#insta {
+    display: flex;
+    padding-bottom: 8px;
+}
+
+#insta a {
+    color: inherit;
+    display: inline-block;
+    line-height: 0;
+    margin-bottom: 0;
+}
+
+#insta a:hover {
+    opacity: 0.5;
+    text-decoration: none;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Content grid
+   ══════════════════════════════════════════════════════════ */
+
+#content {
+    position: relative;
+    margin-left: 300px;
+    padding: 40px 40px 40px 0;
+    box-sizing: border-box;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    align-items: start;
+    max-width: 800px;
+}
+
+.col-1 {
+    grid-column: 1 / 2;
+}
+
+.col-2 {
+    grid-column: 1 / 3;
+}
+
+.col-3 {
+    grid-column: 1 / 4;
+}
+
+.col-4 {
+    grid-column: 1 / 5;
+}
+
+.col-5 {
+    grid-column: 1 / 6;
+}
+
+.col-6 {
+    grid-column: 1 / -1;
+}
+
+#content.centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 108px);
+    padding: 0;
+}
+
+
+/* ─── Hero image ─────────────────────────────────────────── */
+
+.hero-image {
+    height: calc(100vh - 108px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    grid-column: 1 / -1;
+}
+
+.hero-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+/* ─── Breadcrumb ─────────────────────────────────────────── */
+
+#breadcrumb {
+    font-size: 12px;
+    margin: 0;
+    grid-column: 1 / -1;
+    padding-top: 24px;
+}
+
+#breadcrumb a {
+    color: inherit;
+    font-weight: 600;
+}
+
+#breadcrumb a:hover,
+#breadcrumb a:focus {
+    text-decoration: underline;
+    color: #b0b0b0;
+}
+
+#breadcrumb span {
+    margin: 0 6px;
+}
+
+#breadcrumb span:last-child {
+    margin-left: 0;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Work pages
+   ══════════════════════════════════════════════════════════ */
+
+.workImg {
+    grid-column: 1 / -1;
+}
+
+.workImg img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.workText {
+    grid-column: 1 / 6;
+    padding: 8px 0 32px 0;
+}
+
+
+/* ─── Work image gallery ────────────────────────────────────
+
+   Main image + a horizontally scrollable thumbnail strip.
+   Everything is user-triggered — click/tap or keyboard only.
+   No auto-advance, no auto-scroll, no swipe dependency.
+   ─────────────────────────────────────────────────────────── */
+
+.workGallery {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.galleryMain img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.18s ease-in-out;
+}
+
+.galleryMain img.is-fading {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galleryMain img {
+        transition: none;
+    }
+}
+
+.galleryThumbsWrap {
+    position: relative;
+    margin-top: 10px;
+    min-width: 0;
+}
+
+.galleryThumbs {
+    display: flex;
+    gap: 10px;
+    padding: 4px 4px 10px 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+    overflow-anchor: none;
+
+    /* Native scrollbar hidden — the fade + chevrons below are the indicator now */
+    scrollbar-width: none;
+}
+
+.galleryThumbs::-webkit-scrollbar {
+    display: none;
+}
+
+/* ─── Fade edges ─────────────────────────────────────────────
+   Only visible when there's genuinely more to scroll to in
+   that direction — toggled via .can-scroll-left/right on the
+   wrapper (see initGalleryScrollIndicators in templates.js). */
+
+.galleryFade {
+    position: absolute;
+    top: 0;
+    bottom: 10px;
+    width: 36px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 2;
+}
+
+.galleryFade--left {
+    left: 0;
+    background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.galleryFade--right {
+    right: 0;
+    background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0));
+}
+
+.galleryThumbsWrap.can-scroll-left .galleryFade--left,
+.galleryThumbsWrap.can-scroll-right .galleryFade--right {
+    opacity: 1;
+}
+
+/* ─── Chevrons ───────────────────────────────────────────────
+   Click-to-scroll, shown only where scrollable and only on
+   devices with a real pointer — touch devices rely on the fade
+   plus native swipe instead, to keep things uncluttered. */
+
+.galleryChevron {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #363636;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.galleryChevron--left {
+    left: 4px;
+}
+
+.galleryChevron--right {
+    right: 4px;
+}
+
+.galleryThumbsWrap.can-scroll-left .galleryChevron--left,
+.galleryThumbsWrap.can-scroll-right .galleryChevron--right {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.galleryChevron:focus-visible {
+    outline: 2px solid #363636;
+    outline-offset: 2px;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+    .galleryChevron {
+        display: none;
+    }
+}
+
+.galleryThumb {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+.galleryThumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.galleryThumb:hover {
+    opacity: 0.8;
+}
+
+.galleryThumb.active {
+    box-shadow: 0 0 0 2px #363636;
+}
+
+.galleryThumb:focus-visible {
+    outline: 2px solid #363636;
+    outline-offset: 2px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Print pages
+   ══════════════════════════════════════════════════════════ */
+
+.printHeader {
+    margin: 0;
+}
+
+.printHeader h1 {
+    margin: 0;
+}
+
+#printHero {
+    grid-column: 1 / 6;
+}
+
+#printHero img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Constrain the shared work-gallery component to the same
+   width the old static #printHero used, since print pages
+   have a narrower content column than work pages. */
+.printHeader + .workGallery {
+    grid-column: 1 / 6;
+}
+
+#printInfo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 0;
+    grid-column: 1 / 5;
+}
+
+#printInfo:last-child {
+    margin-bottom: 0;
+}
+
+#printInfo > p {
+    margin: 0;
+}
+
+#printForm {
+    grid-column: 1 / 5;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Contact / reservation form
+   ══════════════════════════════════════════════════════════ */
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+}
+
+form label {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: inherit;
+}
+
+form label.required::after {
+    content: " *";
+    color: #b00020;
+}
+
+form input,
+form textarea,
+form select {
+    font-family: inherit;
+    font-size: 14px;
+    color: inherit;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 8px 0;
+    margin-bottom: 28px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-bottom-color: #363636;
+    box-shadow: 0 1px 0 0 #363636;
+}
+
+form input:focus-visible,
+form textarea:focus-visible,
+form select:focus-visible {
+    outline: 2px solid #363636;
+    outline-offset: 4px;
+}
+
+form textarea {
+    resize: none;
+    height: 120px;
+}
+
+form select {
+    padding-right: 24px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+form button {
+    font-family: 'basisGrotesque', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #363636;
+    background: none;
+    border: none;
+    padding: 16px 0 24px 0;
+    cursor: pointer;
+    text-align: left;
+    width: fit-content;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease-in-out;
+}
+
+form button:hover {
+    opacity: 0.5;
+    text-decoration: underline;
+}
+
+form button:focus-visible {
+    outline: 2px solid #363636;
+    outline-offset: 4px;
+}
+
+form button:disabled {
+    opacity: 0.4;
+    cursor: default;
+    text-decoration: none;
+}
+
+
+/* ─── Inline form result message ────────────────────────────
+   Shown by initAjaxForm() in templates.js after a form is
+   submitted via fetch, in place of navigating to a separate
+   thank-you page. */
+
+.formResult {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin: 4px 0 0 0;
+    min-height: 1.5em;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.formResult--success {
+    color: #2e7d32;
+}
+
+.formResult--error {
+    color: #b00020;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Gallery cards
+   ══════════════════════════════════════════════════════════ */
+
+#folio {
+    grid-column: 1 / 6;
+}
+
+.card {
+    display: block;
+    word-wrap: break-word;
+    background-color: #fff;
+    margin-bottom: 24px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cover {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.cover img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.title {
+    padding: 16px 0px 40px 8px;
+    text-transform: none;
+    letter-spacing: initial;
+    text-decoration: none;
+}
+
+.title h3 {
+    color: inherit;
+    margin: 0;
+}
+
+.title h2 {
+    color: inherit;
+    margin: 16px 0;
+}
+
+.excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: 'unica77-light', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.viewMore {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.card:hover .viewMore {
+    opacity: 0.5;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Misc
+   ══════════════════════════════════════════════════════════ */
+
+.factEntry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+    grid-column: 1 / 5;
+}
+
+.factEntry:last-child {
+    margin-bottom: 0;
+}
+
+.factEntry > p {
+    margin: 0;
+}
+
+.workPagination,
+.journalPagination {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 24px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.workPagination a,
+.journalPagination a {
+    display: flex;
+    flex-direction: column;
+    max-width: 45%;
+}
+
+.navLabel {
+    font-size: 10px;
+    opacity: 0.5;
+    margin-bottom: 4px;
+}
+
+.navNext {
+    text-align: right;
+    align-items: flex-end;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+
+    h1 {
+        font-size: 24px;
+        line-height: 1.5em;
+        margin: 24px 0;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    h3 {
+        line-height: 1.5em;
+        font-size: 14px;
+    }
+
+    #menuBar {
+        display: flex;
+    }
+
+    .menuPanel {
+        display: none;
+    }
+
+    #menuTitle {
+        padding: 8px 0;
+    }
+
+    .footerLeft {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 12px 20px;
+        box-sizing: border-box;
+        z-index: 2;
+    }
+
+    #socials {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+    }
+
+    #insta {
+        order: 1;
+        padding-bottom: 0;
+    }
+
+    #content {
+        margin: 0;
+        padding: calc(var(--mobileMenuHeight) + 32px) 10% 80px 10%;
+        grid-template-columns: 1fr;
+    }
+
+    #content.centered {
+        min-height: calc(100vh - 178px);
+        padding: 0;
+    }
+
+    #content > * {
+        grid-column: 1 / -1;
+    }
+
+    .workText {
+        padding: 8px 0 24px 0;
+    }
+
+    #folio {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: calc(100vh - 178px);
+    }
+
+    .excerpt {
+        -webkit-line-clamp: 2;
+    }
+
+    .galleryThumb {
+        width: 68px;
+        height: 68px;
+    }
+}
