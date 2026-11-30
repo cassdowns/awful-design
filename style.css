@@ -7,96 +7,112 @@ html, body {
   cursor: none;
 }
 
+@font-face {
+    font-family: 'unica77-light';
+    src: url(/fonts/unica77-light.woff2);
+}
+
+@font-face {
+    font-family: 'basisGrotesque';
+    src: url(/fonts/basis-grotesque-regular.woff2);
+}
+
+body {
+    font-family: 'unica77-light', sans-serif;
+    font-size: 14px;
+    line-height: 1.75em;
+    color: #363636;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+h1, h2, h4 {
+    font-family: 'basisGrotesque', sans-serif;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 400;
+    margin: 32px 0;
+    line-height: initial;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1em;
+    margin: 8px 0;
+}
+
+h3 {
+    font-size: 16px;
+    line-height: 1em;
+    margin: 0 0 32px 0;
+    font-weight: 400;
+}
+
+h4 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75em;
+    margin: 4px 0;
+}
+
+i {
+    font-weight: 600;
+}
+
 body { background: #fff; }
 
-/* =====================
-   HERO
-===================== */
-#hero {
-  width: 100vw;
-  height: 100vh;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Isolate hero compositing so orbs don't bleed into the rest of the page */
-  isolation: isolate;
+#wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* =====================
-   LOGO — no drop-shadow (causes repaint every frame with canvas)
-===================== */
-.logo-wrap {
-  position: relative;
-  z-index: 20;
-  /* Promote to own layer so canvas redraws don't trigger parent repaints */
-  transform: translateZ(0);
-  will-change: contents;
+#content {
+    position: relative;
+    margin-left: 300px;
+    padding: 40px 40px 40px 0;
+    box-sizing: border-box;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    align-items: start;
+    max-width: 800px;
 }
-#logo-canvas { display: block; }
 
-/* =====================
-   TOP RIGHT
-===================== */
-.top-right {
+#center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 108px);
+    padding: 0;
+}
+
+#top-right {
   position: absolute;
   top: 5vh; right: 4.5vw;
   z-index: 20;
   text-align: right;
-  line-height: 1.4;
-  opacity: 0;
-  animation: fadeUp 1.2s ease forwards 1s;
-  font-weight: 300;
 }
-.top-right .brand {
-  font-size: clamp(0.6rem, 1vw, 0.75rem);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
-  display: block;
-  margin-bottom: 0;
-}
-.top-right a {
-  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-  letter-spacing: 0.05em;
-  color: rgba(255,255,255,0.85);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.3);
-  padding-bottom: 1px;
-  transition: border-color 0.3s;
-}
-.top-right a:hover { border-color: rgba(255,255,255,0.9); }
 
-/* =====================
-   BOTTOM LEFT
-===================== */
-.bottom-left {
+#bottom-left {
   position: absolute;
-  bottom: 5.5vh; left: 4.5vw;
+  top: 5vh; right: 4.5vw;
   z-index: 20;
-  color: rgba(255,255,255,0.85);
-  line-height: 2;
-  opacity: 0;
-  animation: fadeUp 1.2s ease forwards 1s;
-  font-weight: 300;
-}
-.bottom-left p {
-  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-  letter-spacing: 0.05em;
+  text-align: right;
 }
 
-/* =====================
-   SCROLL INDICATOR — hidden
-===================== */
 .scroll-ind { display: none; }
 
-/* =====================
-   MOBILE
-===================== */
 @media (max-width: 600px) {
-  .top-right   { top: 4vh; right: 5vw; }
-  .bottom-left {
+  #top-right   { top: 4vh; right: 5vw; }
+  #bottom-left {
     bottom: calc(12vh + env(safe-area-inset-bottom, 0px));
     left: 5vw;
   }
