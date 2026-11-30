@@ -30,6 +30,7 @@ body {
     bottom: 2%;
     right: 3%;
     padding:3%;
+	max-width: 200px;
 }
 
 /* Fonts */
