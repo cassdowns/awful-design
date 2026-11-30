@@ -110,7 +110,7 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: calc(100vh - 108px);
+    min-height: 100vh;
     padding: 0;
 }
 
