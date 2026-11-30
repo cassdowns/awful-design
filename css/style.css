@@ -5,7 +5,7 @@ html, body {
     height: 100%;
 }
 
-body { background: #fff; }
+body { background: #000; }
 
 @font-face {
     font-family: 'unica77-light';
@@ -20,7 +20,7 @@ body { background: #fff; }
 body {
     font-family: 'basisGrotesque', sans-serif;
     font-size: 12px;
-    color: #363636;
+    color: #fff200;
 }
 
 a {
@@ -28,9 +28,9 @@ a {
     text-decoration: none;
     text-transform: uppercase;
     font-size: 12px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.2em;
     font-weight: 600;
-    color: #363636;
+    color: #ff0000;
     margin-bottom: 10px;
     transition: opacity 0.2s ease-in-out;
 }
@@ -119,4 +119,8 @@ i {
   top: 5vh; right: 4.5vw;
   z-index: 20;
   text-align: right;
+}
+
+#center.img {
+   max-width: 50%; 
 }
