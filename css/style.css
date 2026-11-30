@@ -106,7 +106,7 @@ i {
     max-width: 800px;
 }
 
-#center {
+.center {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -114,13 +114,13 @@ i {
     padding: 0;
 }
 
-#top-right {
+.top-right {
   position: absolute;
   top: 5vh; right: 4.5vw;
   z-index: 20;
   text-align: right;
 }
 
-#center.img {
+.center.img {
    max-width: 50%; 
 }
