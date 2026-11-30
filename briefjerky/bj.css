@@ -1,7 +1,7 @@
 /* Structure */
 body {
 	font-family: 'Cabin', sans-serif;
-	font-size: 16px;
+	font-size: 12px;
 }
 
 #wrapper {
@@ -48,17 +48,13 @@ h1 {
 	font-style: italic;
 	font-family: 'Cabin', sans-serif;
 }
-
-p {
-	color: blue;
-	font-family: 'Cabin', sans-serif;
-	font-size: 16px;
-}
-
 a {
 	color: blue;
 	margin-right: 20px;
 	text-decoration: none;
+	font-family: 'Cabin', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
 }
 
 a:hover {
